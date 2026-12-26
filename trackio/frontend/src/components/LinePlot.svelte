@@ -201,7 +201,7 @@
     const lineMark = (extra = {}) => ({
       type: "line",
       clip: true,
-      strokeWidth: 2.25,
+      strokeWidth: 1.25,
       ...extra,
     });
 
@@ -251,7 +251,7 @@
     if (hasSmoothed) {
       layers.push({
         data: { name: "data_original", values: originalData },
-        mark: lineMark({ strokeWidth: 1, opacity: 0.3 }),
+        mark: lineMark({ strokeWidth: 0.75, opacity: 0.25 }),
         encoding: { x: xEnc, y: yEnc, ...colorEnc, ...dashEnc },
         name: "original",
       });
