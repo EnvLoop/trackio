@@ -135,12 +135,12 @@ class CloudConfig:
 
     def __post_init__(self):
         validate_pool_sizes(self.write_pool_size, self.read_pool_size)
-        if self.environment not in ("local", "staging", "prod"):
+        if self.environment not in ("local", "staging", "inner", "prod"):
             raise ValueError("INVALID_ENVIRONMENT")
         if self.environment != "local" and not self.database_url.startswith(
             "postgresql+psycopg://"
         ):
-            raise ValueError("staging/prod require PostgreSQL")
+            raise ValueError("staging/inner/prod require PostgreSQL")
         if (
             len(self.service_token) < 32
             or len(self.signing_key) < 32
